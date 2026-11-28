@@ -13,6 +13,7 @@ jobs:
       - run: docker inspect utkusarioglu/conda-music-devcontainer:3.13-ubuntu-test-36 --format '{{json .Config.Entrypoint}}'
       - uses: docker://utkusarioglu/conda-music-devcontainer:3.13-ubuntu-test-36
         with: 
+          args: ${GITHUB_WORKSPACE}/scripts/test.sh
           args: |
             -c '
               
