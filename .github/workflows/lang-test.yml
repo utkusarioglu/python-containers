@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 1
-      - uses: docker://utkusarioglu/conda-music-devcontainer:3.13-ubuntu-test-36
+      - uses: docker://utkusarioglu/conda-math-devcontainer:3.13-ubuntu-test-36
         with: 
           # args: -c '$(cat "/github/workspace/scripts/test.sh") | bash'
           args: /github/workspace/scripts/test.sh
