@@ -14,10 +14,10 @@ jobs:
       - uses: docker://utkusarioglu/conda-music-devcontainer:3.13-ubuntu-test-36
         with: 
           args: ${GITHUB_WORKSPACE}/scripts/test.sh
-          args: |
-            -c '
+          # args: |
+          #   -c '
               
-              echo $LANG
-              micromamba activate music 
-              echo $LANG
-            '
+          #     echo $LANG
+          #     micromamba activate music 
+          #     echo $LANG
+          #   '
