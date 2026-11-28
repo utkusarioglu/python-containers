@@ -1,8 +1,8 @@
 name: Push
 
 on:
-  workflow_dispatch:
-#   push
+  # workflow_dispatch:
+  push:
 
 concurrency:
   cancel-in-progress: true
