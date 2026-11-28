@@ -1,6 +1,7 @@
 name: Push
 
-# on:
+on:
+  workflow_dispatch:
 #   push
 
 concurrency:
