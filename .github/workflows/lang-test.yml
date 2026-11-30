@@ -2,9 +2,6 @@ name: LangTest
 
 on:
   workflow_dispatch:
-    
-env:
-  OUTPUT_ABSPATH: "${{ github.workspace }}/output.log"
 
 jobs:
   lang-test:
@@ -14,18 +11,16 @@ jobs:
         with:
           fetch-depth: 1
       - run: |
-          mkdir -p "${OUTPUT_ABSPATH%/*}"
-          touch "${OUTPUT_ABSPATH}"
-          chmod 777 "${OUTPUT_ABSPATH}"
-          echo "start" >> "${OUTPUT_ABSPATH}"
-          # chown 1000:1000 "${OUTPUT_ABSPATH}"
-          ls -al "${OUTPUT_ABSPATH%/*}"
+          touch "output.log"
+          chmod 777 output.log
+          echo "start" >> output.log
+          ls -al 
       - uses: docker://utkusarioglu/conda-econ-devcontainer:3.13-ubuntu-test-37
         with: 
-          args: /github/workspace/scripts/test.sh econ "${OUTPUT_ABSPATH}"
+          args: /github/workspace/scripts/test.sh econ output.log
       - uses: actions/upload-artifact@v7
         with:
           name: TestOutput
-          path: "${OUTPUT_ABSPATH}"
+          path: output.log
           if-no-files-found: error
           retention-days: 1

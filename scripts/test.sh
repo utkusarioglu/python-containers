@@ -13,7 +13,9 @@ python scripts/do.py > "output.log"
 
 echo "end" >> output.log
 
+echo "--"
 cat "output.log"
+echo "--"
 
 ls -al
 
