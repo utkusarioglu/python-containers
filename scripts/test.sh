@@ -9,7 +9,7 @@ output_abspath="${2:?'Output abspath need to be the second param'}"
 
 eval "$(micromamba shell hook --shell bash)"
 micromamba activate $env_name
-python scripts/do.py > "output.log"
+python scripts/do.py >> "output.log"
 
 echo "end" >> output.log
 

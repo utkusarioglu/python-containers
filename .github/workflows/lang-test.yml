@@ -13,6 +13,8 @@ jobs:
       - run: |
           touch output.log
           chmod 777 output.log
+          curr_date="$(date '+%Y-%m-%d %H:%m:%S')"
+          echo "$curr_date" >> output.log
       - uses: docker://utkusarioglu/conda-econ-devcontainer:3.13-ubuntu-test-37
         with: 
           args: /github/workspace/scripts/test.sh econ output.log

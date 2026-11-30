@@ -6,4 +6,5 @@ gh run watch $(gh run list --json databaseId -q '.[0].databaseId')
 gh run view $(gh run list --json databaseId -q '.[0].databaseId') --log > failed.log
 # cat failed.log
 
-gh run download -n TestOutput -D ".artifacts/$(date '+%Y-%m-%d %H:%m:%S')"
+curr_date="$(date '+%Y-%m-%d %H:%m:%S')"
+gh run download -n TestOutput -D ".artifacts/${curr_date}"
