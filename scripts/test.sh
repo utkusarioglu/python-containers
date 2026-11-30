@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
 echo "-------------------"
 echo $LANG
-env_name=${1:?"Env name needs to be the first param"}
+echo "user: $(id -u)"
+echo "group: $(id -g)"
+
+env_name="${1:?`Env name needs to be the first param`}"
+output_abspath="${2:?'Output abspath need to be the second param'}"
 
 eval "$(micromamba shell hook --shell bash)"
 micromamba activate $env_name
-python scripts/do.py > /github/workspace/output.log
+python scripts/do.py > "${output_abspath}"
 
 ls -al
 
