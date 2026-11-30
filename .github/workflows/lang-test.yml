@@ -13,12 +13,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 1
-      # - run: |
-      #     mkdir -p "${OUTPUT_ABSPATH%/*}"
-      #     touch "${OUTPUT_ABSPATH}"
-      #     chmod 777 "${OUTPUT_ABSPATH}"
-      #     chown 1000:1000 "${OUTPUT_ABSPATH}"
-      #     ls -al "${OUTPUT_ABSPATH%/*}"
+      - run: |
+          mkdir -p "${OUTPUT_ABSPATH%/*}"
+          touch "${OUTPUT_ABSPATH}"
+          chmod 777 "${OUTPUT_ABSPATH}"
+          echo "start" >> "${OUTPUT_ABSPATH}"
+          # chown 1000:1000 "${OUTPUT_ABSPATH}"
+          ls -al "${OUTPUT_ABSPATH%/*}"
       - uses: docker://utkusarioglu/conda-econ-devcontainer:3.13-ubuntu-test-37
         with: 
           args: /github/workspace/scripts/test.sh econ "${OUTPUT_ABSPATH}"
