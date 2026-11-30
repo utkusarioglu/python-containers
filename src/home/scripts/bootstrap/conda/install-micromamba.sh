@@ -88,13 +88,13 @@ micromamba activate ${environment_name}
 
   # Force reinstall is added for urllib3<2, which is required by wbdata
   pip install \
-    --only-binary=pandas \
     --build-constraint "${home_abspath}/build-constraints.txt" \
     -r ${home_abspath}/requirements.txt \
     -vvv
     # --quiet 
     # \
     # --force-reinstall
+    # --only-binary=pandas \
 
   micromamba config set auto_activate_base true
 )

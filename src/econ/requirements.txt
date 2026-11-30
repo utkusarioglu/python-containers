@@ -1,3 +1,5 @@
+--only-binary=pandas
+
 talipp
 tradingview-ta
 backtesting
