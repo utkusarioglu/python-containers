@@ -10,7 +10,7 @@ print(f"py evn: {env_name}")
 print("also this")
 
 end = dt.datetime.now()
-start = dt.datetime - dt.timedelta(days=2)
+start = end - dt.timedelta(days=2)
 
 close = vbt.YFData.download(["BTC-USD", "ETH-USD"], start=start, end=end, interval="1m", missing_index="drop").get("Close")
 
