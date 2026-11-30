@@ -12,12 +12,10 @@ jobs:
           fetch-depth: 1
       - uses: docker://utkusarioglu/conda-econ-devcontainer:3.13-ubuntu-test-37
         with: 
-          # args: -c '$(cat "/github/workspace/scripts/test.sh") | bash'
-          args: /github/workspace/scripts/test.sh econ
-          # args: |
-          #   -c '
-              
-          #     echo $LANG
-          #     micromamba activate music 
-          #     echo $LANG
-          #   '
+          args: /github/workspace/scripts/test.sh econ > output.log
+      - uses: actions/upload-artifact@v7
+        with:
+          name: TestOutput
+          path: output.log
+          if-no-files-found: error
+          retention-days: 1
