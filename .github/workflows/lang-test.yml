@@ -16,7 +16,8 @@ jobs:
       - run: |
           mkdir -p "${OUTPUT_ABSPATH%/*}"
           touch "${OUTPUT_ABSPATH}"
-          chown 1001:1001 "${OUTPUT_ABSPATH}"
+          chmod 777 "${OUTPUT_ABSPATH}"
+          ls -al "${OUTPUT_ABSPATH%/*}"
       - uses: docker://utkusarioglu/conda-econ-devcontainer:3.13-ubuntu-test-37
         with: 
           args: /github/workspace/scripts/test.sh econ "${OUTPUT_ABSPATH}"
