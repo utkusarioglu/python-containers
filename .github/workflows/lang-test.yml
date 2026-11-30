@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     
 env:
-  OUTPUT_ABSPATH: "${GITHUB_WORKSPACE}/output.log"
+  OUTPUT_ABSPATH: "${{ github.workspace }}/output.log"
 
 jobs:
   lang-test:
@@ -14,6 +14,7 @@ jobs:
         with:
           fetch-depth: 1
       - run: |
+          mkdir -p "${OUTPUT_ABSPATH%/*}"
           touch "${OUTPUT_ABSPATH}"
           chown 1001:1001 "${OUTPUT_ABSPATH}"
       - uses: docker://utkusarioglu/conda-econ-devcontainer:3.13-ubuntu-test-37
