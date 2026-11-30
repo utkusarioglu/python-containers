@@ -16,6 +16,6 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: TestOutput
-          path: output.log
+          path: /github/workspace/output.log
           if-no-files-found: error
           retention-days: 1
