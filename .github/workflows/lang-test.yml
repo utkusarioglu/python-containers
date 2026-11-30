@@ -12,7 +12,7 @@ jobs:
           fetch-depth: 1
       - uses: docker://utkusarioglu/conda-econ-devcontainer:3.13-ubuntu-test-37
         with: 
-          args: /github/workspace/scripts/test.sh econ > output.log
+          args: /github/workspace/scripts/test.sh econ 
       - uses: actions/upload-artifact@v7
         with:
           name: TestOutput
