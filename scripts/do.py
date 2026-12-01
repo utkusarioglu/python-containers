@@ -20,8 +20,8 @@ start = end - dt.timedelta(days=2)
 
 close = vbt.YFData.download(["BTC-USD", "ETH-USD"], start=start, end=end, interval="1m", missing_index="drop").get("Close")
 
-# print("Close")
-# print(end)
+print("creating in:")
+print(output_abspath / "close.txt")
 
 with pd.option_context(
     "display.expand_frame_repr", None, 
@@ -30,4 +30,3 @@ with pd.option_context(
     "display.max_colwidth", None
 ):
     close.to_string(output_abspath / "close.txt")
-    # print(close)
