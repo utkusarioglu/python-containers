@@ -12,13 +12,10 @@ jobs:
           fetch-depth: 1
 
       - run: |
+          chmod -R 777 .
           mkdir -p .artifacts
-          chmod -R 777 .artifacts
           curr_date="$(date '+%Y-%m-%d %H:%m:%S')"
           echo "$curr_date" >> .artifacts/timestamp.log
-
-          mkdir -p /github/home/.config/matplotlib
-          chmod -R 777 /github/home/.config/matplotlib
 
       - uses: docker://utkusarioglu/conda-econ-devcontainer:3.13-ubuntu-test-37
         with: 

@@ -10,6 +10,8 @@ output_abspath="${2:?'Output abspath need to be the second param'}"
 eval "$(micromamba shell hook --shell bash)"
 micromamba activate $env_name
 
+export MPLCONFIGDIR=.config
+
 python scripts/do.py "${output_abspath}"
 
 # echo "end" >> output.log
