@@ -6,7 +6,10 @@ import sys
 import pandas as pd
 from pathlib import Path
 
-output_abspath = Path(sys.argv[0])
+if sys.argv[1] is None:
+    raise RuntimeError("Param 2 needs to be the artifacts folder")
+
+output_abspath = Path(sys.argv[1])
 env_name = os.environ.get("CONDA_DEFAULT_ENV")
 
 with open(output_abspath / "extra.txt", "w") as f:
