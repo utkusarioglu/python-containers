@@ -2,11 +2,14 @@
 import vectorbt as vbt
 import datetime as dt
 import os
+import sys
 import pandas as pd
+from pathlib import Path
 
+output_abspath = Path(sys.argv[0])
 env_name = os.environ.get("CONDA_DEFAULT_ENV")
 
-with open(".artifacts/add.txt", "w") as f:
+with open(output_abspath / "extra.txt", "w") as f:
     f.write(f"py evn: {env_name}")
 
 end = dt.datetime.now()
@@ -17,6 +20,11 @@ close = vbt.YFData.download(["BTC-USD", "ETH-USD"], start=start, end=end, interv
 # print("Close")
 # print(end)
 
-with pd.option_context("display.expand_frame_repr", None, "display.max_columns", None, "display.max_rows", None, "display.max_colwidth", None):
-    pd.to_string(".artifacts/close.txt")
+with pd.option_context(
+    "display.expand_frame_repr", None, 
+    "display.max_columns", None, 
+    "display.max_rows", None, 
+    "display.max_colwidth", None
+):
+    pd.to_string(output_abspath / "close.txt")
     # print(close)
