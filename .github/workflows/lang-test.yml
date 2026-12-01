@@ -11,9 +11,8 @@ jobs:
         with:
           fetch-depth: 1
       - run: |
-          mkdir -r .articats
-          # touch output.log
-          chmod 777 -R .artifacts
+          mkdir -p .artifacts
+          chmod -R 777 .artifacts
           curr_date="$(date '+%Y-%m-%d %H:%m:%S')"
           echo "$curr_date" >> .artifacts/timestamp.log
       - uses: docker://utkusarioglu/conda-econ-devcontainer:3.13-ubuntu-test-37
