@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+
+set -euo pipefail
+
 echo "-------------------"
 echo $LANG
 echo "user: $(id -u)"

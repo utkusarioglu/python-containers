@@ -12,8 +12,8 @@ jobs:
           fetch-depth: 1
 
       - run: |
-          chmod -R 777 .
           mkdir -p .artifacts
+          chmod -R 777 .
           curr_date="$(date '+%Y-%m-%d %H:%m:%S')"
           echo "$curr_date" >> .artifacts/timestamp.log
 
