@@ -29,5 +29,5 @@ with pd.option_context(
     "display.max_rows", None, 
     "display.max_colwidth", None
 ):
-    pd.to_string(output_abspath / "close.txt")
+    df.to_string(output_abspath / "close.txt")
     # print(close)
